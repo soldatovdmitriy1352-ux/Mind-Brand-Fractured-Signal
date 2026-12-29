@@ -276,8 +276,7 @@ def build(opts, rows):
                 else:
                     add_box(groups["wall"], px, (dh + wall_h) / 2, pz, cell, wall_h - dh, cell)
             elif ch in "1234":
-                add_box(groups["panel" + ch], px, cell * 0.55, pz,
-                        cell * 1.1, cell * 0.15, cell * 1.1)
+                pass   # панель-терминал — динамическая модель в Assets3D (панель по референсу panel.jpg)
             elif ch == "f":
                 add_box(groups["frag"], px, 0.3, pz, 0.3, 0.3, 0.3)
             elif ch == "b":

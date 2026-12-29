@@ -173,12 +173,13 @@ public class Assets3D implements Disposable {
 
     private void buildDynamics() {
         Texture doorTex  = loadTex("assets/textures3d/door.png");
-        Texture panelTex = loadTex("assets/textures3d/panel.png");
+        Texture panelRefTex = loadTex("assets/textures3d/panel_ref.jpg");
 
         // Дверь: текстура-картинка двери (door.png, CC0 BMacZero) как есть, без подкраски
         Material doorMat     = texMat(doorTex, new Color(1f, 1f, 1f, 1f));
-        Material panelOffMat = texMat(panelTex, new Color(0.32f, 0.30f, 0.28f, 1f));
-        Material panelLitMat = texMat(panelTex, new Color(1.00f, 0.75f, 0.20f, 1f));
+        // Панель-терминал: референс panel.jpg натянут на экранную грань (пропорции 16:9)
+        Material panelFaceMat = texMat(panelRefTex, new Color(1f, 1f, 1f, 1f));
+        Material panelMetalMat = colored(0.09f, 0.075f, 0.065f);
 
         float bump = glbLoaded ? 1.06f : 1f;
 
@@ -198,14 +199,16 @@ public class Assets3D implements Disposable {
         }
         updateDoorTransforms();   // расставить полотна по петлям (закрыты)
 
+        // Панель-терминал по референсу panel.jpg: экран 1.6x0.9 (16:9) + корпус + стойка + основание; лицом на запад (-X)
         for (int i = 1; i <= 4; i++) {
             TileMap.Entity p = map.panel(i);
             if (p == null) continue;
             float x = (p.x + 0.5f) * CELL, z = (p.y + 0.5f) * CELL;
-            panelsLit.add(box("PanelLit" + i, CELL * 1.1f * bump, CELL * 1.1f * bump, CELL * 0.15f * bump,
-                    x, CELL * 0.55f, z, panelLitMat));
-            panelsOff.add(box("PanelOff" + i, CELL * 1.1f * bump, CELL * 1.1f * bump, CELL * 0.15f * bump,
-                    x, CELL * 0.55f, z, panelOffMat));
+            ModelInstance face = box("PanelFace" + i, 0.08f, 0.9f, 1.6f, x - 0.02f, 1.25f, z, panelFaceMat);
+            box("PanelBody" + i, 0.30f, 0.98f, 1.72f, x + 0.14f, 1.25f, z, panelMetalMat);
+            box("PanelStand" + i, 0.16f, 0.78f, 0.16f, x + 0.14f, 0.39f, z, panelMetalMat);
+            box("PanelBase" + i, 0.50f, 0.05f, 0.70f, x + 0.14f, 0.025f, z, panelMetalMat);
+            panelsLit.add(face);
         }
 
         Material fragMat = colored(0.20f, 0.80f, 1.00f); // фрагменты памяти — голубые
