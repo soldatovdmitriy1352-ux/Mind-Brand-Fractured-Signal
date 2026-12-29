@@ -241,7 +241,8 @@ public class Assets3D implements Disposable {
             TileMap.Entity l = map.lamps.get(i);
             PointLight pl = new PointLight();
             pl.position.set((l.x + 0.5f) * CELL, WALL_H - 0.45f, (l.y + 0.5f) * CELL);
-            pl.color.set(1.0f, 0.80f, 0.52f, 1f);
+            if (l.type == 'B') pl.color.set(0.55f, 0.80f, 1.0f, 1f);   // холодный свет (спальня)
+            else pl.color.set(1.0f, 0.80f, 0.52f, 1f);                  // тёплый
             pl.intensity = base;
             env.add(pl);
             lampLights.add(pl);

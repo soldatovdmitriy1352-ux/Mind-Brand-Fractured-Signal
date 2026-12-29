@@ -207,7 +207,9 @@ def build(opts, rows):
         "furn_pillow":   ((0.62, 0.58, 0.62), False),   # подушка
         "trim":          ((0.06, 0.055, 0.06), False),  # плинтусы, карнизы
         "lamp_body":     ((0.09, 0.09, 0.10), False),   # корпус потолочной лампы (L)
-        "lamp_glow":     ((1.00, 0.86, 0.60), True),    # плафон лампы (светится)
+        "lamp_glow":     ((1.00, 0.86, 0.60), True),    # плафон тёплой лампы (светится)
+        "lamp_glow_cold":((0.55, 0.80, 1.00), True),    # плафон холодной лампы (B)
+        "cable":         ((0.03, 0.03, 0.04), False),   # свисающие кабели (c)
     }
     for fk, (fcol, fem) in furn.items():
         mats[fk] = {"key": fk, "color": fcol, "png": None, "mime": "image/png", "emissive": fem}
@@ -318,9 +320,16 @@ def build(opts, rows):
             elif ch == "l":   # фонарь
                 add_box(groups["furn_lamp"], px, 1.1, pz, 0.12, 2.2, 0.12)
                 add_box(groups["furn_lamp"], px, 2.16, pz, 0.4, 0.1, 0.4)
-            elif ch == "L":   # потолочная лампа: корпус + светящийся плафон (свет в игре — Assets3D)
+            elif ch == "L":   # потолочная лампа (тёплая): корпус + светящийся плафон (свет в игре — Assets3D)
                 add_box(groups["lamp_body"], px, wall_h - 0.07, pz, 0.72, 0.06, 0.72)
                 add_box(groups["lamp_glow"], px, wall_h - 0.14, pz, 0.46, 0.08, 0.46)
+            elif ch == "B":   # потолочная лампа (холодная, синеватая — для спальни)
+                add_box(groups["lamp_body"], px, wall_h - 0.07, pz, 0.72, 0.06, 0.72)
+                add_box(groups["lamp_glow_cold"], px, wall_h - 0.14, pz, 0.46, 0.08, 0.46)
+            elif ch == "c":   # свисающие с потолка кабели (декор, клетка проходима)
+                add_box(groups["cable"], px - 0.15, wall_h - 0.9, pz - 0.1, 0.05, 1.8, 0.05)
+                add_box(groups["cable"], px + 0.10, wall_h - 1.25, pz + 0.05, 0.05, 2.5, 0.05)
+                add_box(groups["cable"], px + 0.02, wall_h - 0.7, pz + 0.18, 0.05, 1.4, 0.05)
             elif ch == "w":   # шкаф-укрытие: корпус + дверцы и ручки с двух сторон
                 add_box(groups["furn_wardrobe"], px, 1.05, pz, 0.86, 2.10, 0.80)
                 add_box(groups["furn_door"], px, 1.05, pz + 0.42, 0.78, 1.98, 0.04)

@@ -70,7 +70,7 @@ public class TileMap {
                         items.add(new Entity(x, y, c)); break;
                     case 'w':   // шкаф-укрытие: остаётся в сетке (непроходим)
                         lockers.add(new Entity(x, y, c)); break;
-                    case 'L':   // потолочная лампа: проходима, даёт свет (Assets3D)
+                    case 'L': case 'B':   // потолочные лампы ('L' тёплая, 'B' холодная): свет в Assets3D
                         lamps.add(new Entity(x, y, c)); break;
                     case 'g':   // точка мини-игры комнаты (проходима)
                         games.add(new Entity(x, y, c)); break;
