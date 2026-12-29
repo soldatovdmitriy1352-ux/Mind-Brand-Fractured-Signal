@@ -16,6 +16,8 @@
   описание проекта, канон, список версий, журнал разработки.
 - **Ветки версий** — исходники игры и документация конкретной версии (что реализовано, как собрать и запустить,
   тесты, ассеты). Каждая версия помечается тегом.
+- **Зеркалирование:** репозиторий опубликован на GitHub (основной) и на GitVerse (зеркало). Remote `origin`
+  настроен на push в оба репозитория, поэтому `git push origin <ветка> <тег>` обновляет и GitHub, и GitVerse.
 
 | Ветка | Тег | Версия | Статус | Что это |
 |---|---|---|---|---|
@@ -73,11 +75,16 @@ mvn compile exec:java      # mainClass: mindbrand.desktop.DesktopLauncher
    `git switch -c SnapShot-X.Y.Z SnapShot-0.8.1`.
 2. В ветке версии: исходники + `README.md` (описание версии), `STATUS.md`, `TESTS.md`, `README_ASSETS.md`.
 3. Поставить тег `vX.Y.Z` на коммит ветки и запушить ветку и тег: `git push origin SnapShot-X.Y.Z vX.Y.Z`.
+   Пуш автоматически уходит в GitHub и GitVerse (два push-URL у `origin`).
 4. В `main` добавить строку в [`VERSIONS.md`](VERSIONS.md) (и при необходимости запись в `DEV-JOURNAL.md`).
    Код в `main` не коммитится никогда.
 
 ## Ссылки
 
-- Репозиторий: `soldatovdmitriy1352-ux/Mind-Brand-Fractured-Signal` (приватный).
-- Доска задач: GitHub Project «Mind-Brand-Fractured-Signal» — https://github.com/users/soldatovdmitriy1352-ux/projects/3
+- GitHub (основной): https://github.com/soldatovdmitriy1352-ux/Mind-Brand-Fractured-Signal (публичный)
+- GitVerse (зеркало): https://gitverse.ru/dmitriy2007/Mind-Brand-Fractured-Signal (публичный)
+- Доска задач GitHub: GitHub Project «Mind-Brand-Fractured-Signal» — https://github.com/users/soldatovdmitriy1352-ux/projects/3 (публичный)
+- Доска задач GitVerse: https://gitverse.ru/dmitriy2007/Mind-Brand-Fractured-Signal/projects/23388 (публичный)
 - Трекер: issues `#1–#24`, milestones `Level 1 - minigames`, `Levels 2-7`, `Atmosphere and tech`.
+  На GitVerse задачи и вехи зеркалированы (нумерация GitVerse отличается от GitHub; в конце описания каждой задачи
+  указана ссылка на исходный GitHub issue).
