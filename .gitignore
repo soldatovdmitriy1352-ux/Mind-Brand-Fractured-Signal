@@ -42,6 +42,9 @@ trailer/
 *.log
 mb_settings.cfg
 mb_save.cfg
+*.cfg
+*.cfg.*
+*.bak
 .agenthere/
 .gigaide/
 .idea/

@@ -112,7 +112,7 @@ python glb_level_generator.py locate_2.conf
 - `src/main/python/tools/` — рабочие скрипты прошлых сессий (сборка карт, звук, анализ, патчи) с абсолютными путями;
   для штатной генерации не требуются.
 
-## 4. Источники и лицензии (по записям в `DEV-JOURNAL.md`)
+## 4. Источники и лицензии (по записям в `DEV-JOURNAL.md` в ветке `main`)
 
 - `assets/textures3d/door.png` — текстура двери из OpenGameArt «Door Textures» (автор Brian MacIntosh / BMacZero),
   CC0; исходник `sign_browndoor.png` → 512×1066.
