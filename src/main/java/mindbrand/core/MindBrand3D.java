@@ -175,6 +175,7 @@ public class MindBrand3D extends ApplicationAdapter {
                     core.player[0] = Float.parseFloat(pp[0].trim());
                     core.player[1] = Float.parseFloat(pp[1].trim());
                     if (pp.length > 2) input.yaw = (float) Math.toRadians(Float.parseFloat(pp[2].trim()));
+                    enterPlay();
                     System.out.println("MB: MB_AT -> " + core.player[0] + "," + core.player[1] + " yaw=" + input.yaw);
                 } catch (Throwable t) { System.out.println("MB: MB_AT skip: " + t); }
             }
@@ -239,7 +240,9 @@ public class MindBrand3D extends ApplicationAdapter {
         logTimer += dt;
         if (logTimer > 1f) {
             logTimer = 0f;
-            System.out.println("MB: state=" + state + " inst=" + (assets == null ? -1 : assets.world.size));
+            System.out.println("MB: state=" + state + " inst=" + (assets == null ? -1 : assets.world.size)
+                    + (core != null ? " pos=" + Math.round(core.player[0] * 10) / 10f + "," + Math.round(core.player[1] * 10) / 10f
+                    + " yaw=" + (input != null ? Math.round(input.yaw * 100) / 100f : 0f) : ""));
         }
 
         switch (state) {

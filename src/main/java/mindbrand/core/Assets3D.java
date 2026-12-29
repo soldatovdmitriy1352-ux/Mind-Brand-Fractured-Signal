@@ -209,6 +209,7 @@ public class Assets3D implements Disposable {
             box("PanelStand" + i, 0.16f, 0.78f, 0.16f, x + 0.14f, 0.39f, z, panelMetalMat);
             box("PanelBase" + i, 0.50f, 0.05f, 0.70f, x + 0.14f, 0.025f, z, panelMetalMat);
             panelsLit.add(face);
+            System.out.println("MB: panel " + i + " built at " + x + "," + z);
         }
 
         Material fragMat = colored(0.20f, 0.80f, 1.00f); // фрагменты памяти — голубые

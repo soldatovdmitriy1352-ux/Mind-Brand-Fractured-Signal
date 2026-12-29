@@ -245,13 +245,16 @@ public class InputController {
         }
 
         // камера: мышь + правый стик (ось 2 — влево/вправо, ось 3 — вверх/вниз)
-        yaw += Gdx.input.getDeltaX() * MOUSE_SENS * s.mouseSens;
-        pitch -= Gdx.input.getDeltaY() * MOUSE_SENS * s.mouseSens;
-        if (c != null) {
-            try {
-                yaw += fx(c.getAxis(2)) * STICK_SENS * s.stickSens * Gdx.graphics.getDeltaTime();
-                pitch -= fx(c.getAxis(3)) * STICK_SENS * s.stickSens * Gdx.graphics.getDeltaTime();
-            } catch (Throwable ignored) {}
+        // (при дев-телепорте MB_AT взгляд заморожен — чтобы курсор не сбивал yaw)
+        if (System.getenv("MB_AT") == null) {
+            yaw += Gdx.input.getDeltaX() * MOUSE_SENS * s.mouseSens;
+            pitch -= Gdx.input.getDeltaY() * MOUSE_SENS * s.mouseSens;
+            if (c != null) {
+                try {
+                    yaw += fx(c.getAxis(2)) * STICK_SENS * s.stickSens * Gdx.graphics.getDeltaTime();
+                    pitch -= fx(c.getAxis(3)) * STICK_SENS * s.stickSens * Gdx.graphics.getDeltaTime();
+                } catch (Throwable ignored) {}
+            }
         }
         pitch = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, pitch));
 
