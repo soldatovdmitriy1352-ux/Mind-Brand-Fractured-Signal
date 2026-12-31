@@ -100,6 +100,7 @@ public class Assets3D implements Disposable {
         try {
             gltfAsset = new GLBLoader().load(Gdx.files.internal(levelGlb));
             sanitizeMaterials(gltfAsset.scene.model);
+            upgradeMaterialTextures(gltfAsset.scene.model);
             world.add(new ModelInstance(gltfAsset.scene.model));
             loaded = true;
             System.out.println("MB: gltf scene loaded, nodes=" + gltfAsset.scene.model.nodes.size);
@@ -120,6 +121,8 @@ public class Assets3D implements Disposable {
     private void loadShadowModel() {
         try {
             shadowAsset = new GLBLoader().load(Gdx.files.internal("models/shadow_walk.glb"));
+            sanitizeMaterials(shadowAsset.scene.model);
+            upgradeMaterialTextures(shadowAsset.scene.model);
             shadowScene = new Scene(shadowAsset.scene);
             Array<Animation> anims = shadowScene.modelInstance.animations;
             if (anims.size == 0 && shadowAsset.animations != null) anims.addAll(shadowAsset.animations);
@@ -152,6 +155,28 @@ public class Assets3D implements Disposable {
                 else if (a.type == TextureAttribute.Emissive)
                     m.set(PBRTextureAttribute.createEmissiveTexture(ta.textureDescription.texture));
                 System.out.println("MB: PBR fix applied to material: " + m.id);
+            }
+        }
+    }
+
+    /** Улучшение качества текстур GLB: mipmaps/фильтрация/анизотропия (особенно важно для спальни). */
+    private void upgradeMaterialTextures(Model model) {
+        for (Material m : model.materials) {
+            for (Attribute a : m) {
+                if (a instanceof TextureAttribute) {
+                    TextureAttribute ta = (TextureAttribute) a;
+                    if (ta.textureDescription != null && ta.textureDescription.texture != null) {
+                        Texture t = ta.textureDescription.texture;
+                        // GLB-текстуры часто загружаются без mipmaps; безопасно усиливаем фильтрацию.
+                        try {
+                            t.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
+                        } catch (Throwable ignored) {
+                            t.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+                        }
+                        t.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
+                        try { t.setAnisotropicFilter(8f); } catch (Throwable ignored) { /* не критично */ }
+                    }
+                }
             }
         }
     }
@@ -388,8 +413,10 @@ public class Assets3D implements Disposable {
 
     private Texture loadTex(String path) {
         if (Gdx.files.internal(path).exists()) {
-            Texture t = new Texture(Gdx.files.internal(path));
+            Texture t = new Texture(Gdx.files.internal(path), true); // mipmaps
+            t.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
             t.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
+            try { t.setAnisotropicFilter(8f); } catch (Throwable ignored) { /* не критично */ }
             textures.add(t);
             return t;
         }

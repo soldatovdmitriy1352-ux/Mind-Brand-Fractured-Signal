@@ -166,6 +166,30 @@ def build(opts, rows):
     wall_h = float(opts.get("wall_h", 2.2))
     tdir = opts.get("textures_dir", "")
 
+    def _resolve_textures_dir(raw, conf_path=None):
+        candidates = []
+        if raw:
+            candidates.append(raw)
+            # Частый случай: в conf абсолютный путь другой машины/пользователя.
+            # Пробуем интерпретировать как путь относительно корня репо/конфига.
+            normalized = raw.replace("\\", "/")
+            marker = "src/main/resources/assets/textures3d"
+            if marker in normalized:
+                tail = normalized.split(marker, 1)[1].lstrip("/")
+                base = os.getcwd()
+                candidates.append(os.path.join(base, marker, tail) if tail else os.path.join(base, marker))
+        # Фоллбек: рядом с конфигом и стандартный путь проекта.
+        if conf_path:
+            cdir = os.path.dirname(os.path.abspath(conf_path))
+            candidates.append(os.path.normpath(os.path.join(cdir, "..", "assets", "textures3d")))
+        candidates.append(os.path.join(os.getcwd(), "src", "main", "resources", "assets", "textures3d"))
+        for c in candidates:
+            if c and os.path.isdir(c):
+                return c
+        return raw
+
+    tdir = _resolve_textures_dir(tdir, opts.get("__conf_path__"))
+
     def tex(fname):
         if not tdir:
             return None
@@ -572,6 +596,7 @@ def main():
     if conf and os.path.isfile(conf):
         log("Конфиг: " + conf)
         opts, rows = parse_conf(conf)
+        opts["__conf_path__"] = conf
     else:
         log("Конфиг locate_*.conf не найден — беру встроенную карту-пример")
         opts, rows = {}, list(FALLBACK_MAP)
